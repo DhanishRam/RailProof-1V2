@@ -1,12 +1,24 @@
-# RailProof 1V2 · Power integrity on a shared rail
+# RailProof 1V2 · R5
+
+**12 V to 1.2 V · Four-layer Altium PCB · LTC3605A · ngspice and LTspice**
+
+[PCB screenshots](portfolio/Gallery.md) · [CAD files](Design/R5/) · [Schematic PDF](Design/R5/Outputs/Schematic%20Prints.PDF) · [Run the simulations](#reproduce-the-simulations) · [Verify results](verify.py)
+
+| Assembly | Converter | Split feeds |
+|---|---|---|
+| [![Assembly in Altium Designer](portfolio/altium/R5/R5-01-Assembly.png)](portfolio/altium/R5/R5-01-Assembly.png) | [![Converter in perspective in Altium Designer](portfolio/altium/R5/R5-02-Converter.png)](portfolio/altium/R5/R5-02-Converter.png) | [![Split feeds in Altium Designer](portfolio/altium/R5/R5-03-Routing.png)](portfolio/altium/R5/R5-03-Routing.png) |
 
 **How much does a 2 A load step disturb a second load on the same 1.2 V supply?** On the four-layer R5 layout, the simulated disturbance at the quiet port falls from **31.80 mV to 9.93 mV** during repeated pulses compared with R3.
 
-[Engineering report](Reports/Engineering-R5.pdf) · [Schematic](Design/R5/Outputs/Schematic%20Prints.PDF) · [Waveforms](Reports/Traces-R5.pdf) · [Altium project](Design/R5/RailProof-R5.PrjPcb)
+> **Simulation only · Unbuilt.** The tested peak load is 2.50 A. A physical current rating remains unverified. Fabrication files are for review.
 
-![R5 mechanical rendering showing the converter on the left and load ports on the right](Manufacturing/R5-3D.png)
+[Design walkthrough](portfolio/Walkthrough.md) · [Engineering report](Reports/Engineering-R5.pdf) · [Waveforms](Reports/Traces-R5.pdf) · [Open risks](BLOCKERS.md)
 
-> **Simulation only.** The board is unbuilt. Mechanical bodies are dimensioned envelopes. Fabrication files are provided for design review.
+## Explore the board
+
+[![Assembly in Altium Designer](portfolio/altium/R5/R5-01-Assembly.png)](portfolio/altium/R5/R5-01-Assembly.png)
+
+J1 supplies the converter at left. The wide lower feed carries the pulsed load to J2. The narrow upper feed supplies J3, where the simulation measures coupling. [Explore seven Altium views](portfolio/Gallery.md) or [download the corner explorer](Reports/Corner-review.html) and open it locally to vary voltage assumptions.
 
 ## Why the capacitor location matters
 
@@ -23,7 +35,7 @@ R3 passed the single pulse at B but failed the repeated burst. Moving the same 1
 
 [Control data](Simulation/AsRouted/Run-20261231-184740/Burst.csv) · [R5 event data](Simulation/R5/Events/Events.csv) · [Placement study](Simulation/SiteStudy/study.txt)
 
-![R5 PCB layout and separate positive feeds](Manufacturing/R5-2D.png)
+[![Split feeds in Altium Designer](portfolio/altium/R5/R5-03-Routing.png)](portfolio/altium/R5/R5-03-Routing.png)
 
 ## What passed and what remains open
 
@@ -46,7 +58,9 @@ Open the project under **Design/R5** in Altium Designer 26.12.2 with both local 
 
 ## Reproduce the simulations
 
-Run from the repository root in Windows PowerShell with Python 3.12 and NumPy. Set the executable paths for your installation. The first command runs the reference and routed controls plus R5. The second runs nine converter cases using your local LTspice library.
+Run **python verify.py** with Python 3.10 or newer to check saved tables, contacts, links and screenshot files without a simulator.
+
+For fresh simulations, start from the repository root in Windows PowerShell with Python 3.12 and NumPy. Set the executable paths for your installation. The first command runs the reference and routed controls plus R5. The second runs nine converter cases using your local LTspice library.
 
 ~~~powershell
 & .\Automation\Run-Regression.ps1 -Python python.exe -Spice ngspice_con.exe
@@ -55,3 +69,8 @@ Run from the repository root in Windows PowerShell with Python 3.12 and NumPy. S
 
 Tested with ngspice 41 and LTspice 26.2.1. The library needs sub/LTC3605.sub and cmp/standard.dio. Vendor models and binary raw files are excluded. Results go to new timestamped directories. The optional DC sheet solver in Automation/sheet.py also requires SciPy and Shapely 2. Earlier layouts are represented here by the simulation controls. The editable CAD is R5.
 
+
+
+## Evidence and attribution
+
+Altium Designer supplied the screenshots. The white bodies represent mechanical envelopes. The [design review](Reports/Design-review.md) separates CAD dimensions, manufacturer data and assumptions. [MotorGuard X F3](https://github.com/DhanishRam/motorguard-x-f3) informed the gallery and walkthrough structure.
