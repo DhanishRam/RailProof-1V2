@@ -1,0 +1,37 @@
+RailProof | R3 sensitivity to source, temperature proxy, edges and parasitics
+.include rail.inc
+.options reltol=1e-6
+Vbus bus 0 1.2
+.subckt Check p a b r params: sr=3m sl=8n cr=1 er=1 rr=1 riseT=100n
+Xp p r Port rsval={sr} lsval={sl} cmul={cr} emul={er}
+Xr r a b Branches wa={wideA} wb={widthB} kC={cr} kE={er} kR={rr}
+Ia a 0 PULSE(0.25 2.25 1u {riseT} {riseT} 10u 40u)
+Ib b 0 0.25
+.ends Check
+* Nominal source with combined board stress. Then change only the port.
+Xtyp bus at bt rt Check sr={rs0} sl={ls0} cr=0.7 er=1.5 rr=1.3 riseT=50n
+Xsoft bus asoft bsoft rsoft Check sr=6m sl=16n cr=0.7 er=1.5 rr=1.3 riseT=50n
+.tran 1n 25u 0 1n
+.meas tran at_pre avg V(at) from=0.2u to=0.9u
+.meas tran at_lo min V(at) from=1u to=25u
+.meas tran at_hi max V(at) from=1u to=25u
+.meas tran at_early min V(at) from=1u to=1.3u
+.meas tran at_mv param='1000*max(at_pre-at_lo,at_hi-at_pre)'
+.meas tran bt_pre avg V(bt) from=0.2u to=0.9u
+.meas tran bt_lo min V(bt) from=1u to=25u
+.meas tran bt_hi max V(bt) from=1u to=25u
+.meas tran bt_early min V(bt) from=1u to=1.3u
+.meas tran bt_mv param='1000*max(bt_pre-bt_lo,bt_hi-bt_pre)'
+
+.meas tran asoft_pre avg V(asoft) from=0.2u to=0.9u
+.meas tran asoft_lo min V(asoft) from=1u to=25u
+.meas tran asoft_hi max V(asoft) from=1u to=25u
+.meas tran asoft_early min V(asoft) from=1u to=1.3u
+.meas tran asoft_mv param='1000*max(asoft_pre-asoft_lo,asoft_hi-asoft_pre)'
+.meas tran bsoft_pre avg V(bsoft) from=0.2u to=0.9u
+.meas tran bsoft_lo min V(bsoft) from=1u to=25u
+.meas tran bsoft_hi max V(bsoft) from=1u to=25u
+.meas tran bsoft_early min V(bsoft) from=1u to=1.3u
+.meas tran bsoft_mv param='1000*max(bsoft_pre-bsoft_lo,bsoft_hi-bsoft_pre)'
+
+.end

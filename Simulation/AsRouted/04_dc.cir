@@ -1,0 +1,35 @@
+RailProof | peak DC load, A = 2.25 A, B = 0.25 A
+.include rail.inc
+Vbus bus 0 1.2
+.subckt DcLoad a b
+Ia a 0 2.25
+Ib b 0 0.25
+.ends DcLoad
+Xp1 bus root1 Port rsval={rs0} lsval={ls0}
+Xroute1 root1 a1 b1 CommonPath
+Xcap1 a1 LocalCap
+Xload1 a1 b1 DcLoad
+Xp2 bus root2 Port rsval={rs0} lsval={ls0}
+Xroute2 root2 a2 b2 Branches wa={widthA} wb={widthB}
+Xload2 a2 b2 DcLoad
+Xp3 bus root3 Port rsval={rs0} lsval={ls0}
+Xroute3 root3 a3 b3 Branches wa={wideA} wb={widthB}
+Xload3 a3 b3 DcLoad
+Xpe bus roote Port rsval={rs0} lsval={ls0}
+Xroutee roote ae be Branches wa={eqA} wb={eqB}
+Xloade ae be DcLoad
+* R0 = R1 at DC. Read V(root3,a3) and V(root3,b3) at Vbus=1.20 V.
+.dc Vbus 1.18 1.22 0.01
+.meas dc rootV1 find v(root1) at=1.20
+.meas dc aV1 find v(a1) at=1.20
+.meas dc drop1_mv param='1000*(rootV1-aV1)'
+.meas dc rootV2 find v(root2) at=1.20
+.meas dc aV2 find v(a2) at=1.20
+.meas dc drop2_mv param='1000*(rootV2-aV2)'
+.meas dc rootV3 find v(root3) at=1.20
+.meas dc aV3 find v(a3) at=1.20
+.meas dc drop3_mv param='1000*(rootV3-aV3)'
+.meas dc rootVe find v(roote) at=1.20
+.meas dc aVe find v(ae) at=1.20
+.meas dc drope_mv param='1000*(rootVe-aVe)'
+.end

@@ -1,0 +1,17 @@
+History/
+__pycache__/
+*.PrjPcbStructure
+*.bak
+*.lck
+*.raw
+*.sub
+*.dio
+*.tmp
+.env
+.DS_Store
+Simulation/Rerun-*/
+Simulation/*/Run-*/
+Simulation/*/Access-*/
+!Simulation/Reference/Run-20261231-184614/
+!Simulation/AsRouted/Run-20261231-184740/
+!Simulation/AsRouted/Access-20261231-184908/

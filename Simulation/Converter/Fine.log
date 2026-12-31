@@ -1,0 +1,48 @@
+LTspice 26.2.1 for Windows
+Circuit: Fine.cir
+Start Time: Thu Dec 31 18:23:35 2026
+Options:plotwinsize=0 threads=1
+solver = Normal
+Maximum thread count: 1
+tnom = 27
+temp = 27
+method = trap
+Cin1: Increased Cpar to 8e-12
+Cin2: Increased Cpar to 8e-12
+C16: Increased Cpar to 8.5e-14
+C17: Increased Cpar to 8.5e-14
+C18: Increased Cpar to 8.5e-14
+C19: Increased Cpar to 8.5e-14
+C10: Increased Cpar to 3.3e-11
+C11: Increased Cpar to 3.3e-11
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+Fine.cir
+line-buck.inc
+LTC3605.sub
+standard.dio
+rail.inc
+board-load.inc
+
+apre: AVG(V(va))=1.19498460793 FROM 0.00098 TO 0.0009999
+bpre: AVG(V(vb))=1.19247798218 FROM 0.00098 TO 0.0009999
+ripple: PP(V(vout))=0.0142687559128 FROM 0.00098 TO 0.0009999
+alo: MIN(V(va))=1.16658294201 FROM 0.001 TO 0.00108
+ahi: MAX(V(va))=1.2019764185 FROM 0.001 TO 0.00108
+blo: MIN(V(vb))=1.17946612835 FROM 0.001 TO 0.00108
+bhi: MAX(V(vb))=1.19678878784 FROM 0.001 TO 0.00108
+bmv: 1000*max(bpre-blo,bhi-bpre)=13.0118538338
+vinlo: MIN(V(in))=9.81859970093 FROM 0.001 TO 0.00108
+vinhi: MAX(V(in))=14.6100072861 FROM 0.001 TO 0.00108
+bootlo: MIN(V(boot,sw))=3.12737751007 FROM 0.001 TO 0.00108
+irmsin: RMS(I(Cin1))=0.307132562918 FROM 0.001 TO 0.00108
+irmsout: RMS(I(C10))=0.317652400581 FROM 0.001 TO 0.00108
+d1avg: AVG(I(D1))=0.00116591805595 FROM 0.001 TO 0.00108
+d1peak: MAX(I(D1))=0.346936315298 FROM 0.001 TO 0.00108
+lpeak: MAX(I(L1))=3.00893044472 FROM 0.001 TO 0.00108
+hf_rms: RMS(I(C16))=0.0974561702361 FROM 0.001 TO 0.00108
+start_vin: MAX(V(in))=15.0265436172 FROM 0 TO 0.001
+vin_pp: PP(V(in))=4.79140758514 FROM 0.001 TO 0.00108
+
+Total elapsed time: 1228.712 seconds.

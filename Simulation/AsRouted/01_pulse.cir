@@ -1,0 +1,74 @@
+RailProof | 1.2 V two-load transient | nominal layouts
+.include rail.inc
+.param edgeT=100n
+.include layouts.inc
+.options reltol=1e-6
+.tran 1n 25u 0 1n
+* Plot V(a0)...V(a4), V(ae) or V(b0)...V(b4), V(be). Voltages in V.
+* Baseline 0.2 to 0.9 us. Search window includes both edges and recovery.
+.meas tran a0_pre avg V(a0) from=0.2u to=0.9u
+.meas tran a0_lo min V(a0) from=1u to=25u
+.meas tran a0_hi max V(a0) from=1u to=25u
+.meas tran a0_early min V(a0) from=1u to=1.3u
+.meas tran a0_mv param='1000*max(a0_pre-a0_lo,a0_hi-a0_pre)'
+.meas tran b0_pre avg V(b0) from=0.2u to=0.9u
+.meas tran b0_lo min V(b0) from=1u to=25u
+.meas tran b0_hi max V(b0) from=1u to=25u
+.meas tran b0_early min V(b0) from=1u to=1.3u
+.meas tran b0_mv param='1000*max(b0_pre-b0_lo,b0_hi-b0_pre)'
+
+.meas tran a1_pre avg V(a1) from=0.2u to=0.9u
+.meas tran a1_lo min V(a1) from=1u to=25u
+.meas tran a1_hi max V(a1) from=1u to=25u
+.meas tran a1_early min V(a1) from=1u to=1.3u
+.meas tran a1_mv param='1000*max(a1_pre-a1_lo,a1_hi-a1_pre)'
+.meas tran b1_pre avg V(b1) from=0.2u to=0.9u
+.meas tran b1_lo min V(b1) from=1u to=25u
+.meas tran b1_hi max V(b1) from=1u to=25u
+.meas tran b1_early min V(b1) from=1u to=1.3u
+.meas tran b1_mv param='1000*max(b1_pre-b1_lo,b1_hi-b1_pre)'
+
+.meas tran a2_pre avg V(a2) from=0.2u to=0.9u
+.meas tran a2_lo min V(a2) from=1u to=25u
+.meas tran a2_hi max V(a2) from=1u to=25u
+.meas tran a2_early min V(a2) from=1u to=1.3u
+.meas tran a2_mv param='1000*max(a2_pre-a2_lo,a2_hi-a2_pre)'
+.meas tran b2_pre avg V(b2) from=0.2u to=0.9u
+.meas tran b2_lo min V(b2) from=1u to=25u
+.meas tran b2_hi max V(b2) from=1u to=25u
+.meas tran b2_early min V(b2) from=1u to=1.3u
+.meas tran b2_mv param='1000*max(b2_pre-b2_lo,b2_hi-b2_pre)'
+
+.meas tran a3_pre avg V(a3) from=0.2u to=0.9u
+.meas tran a3_lo min V(a3) from=1u to=25u
+.meas tran a3_hi max V(a3) from=1u to=25u
+.meas tran a3_early min V(a3) from=1u to=1.3u
+.meas tran a3_mv param='1000*max(a3_pre-a3_lo,a3_hi-a3_pre)'
+.meas tran b3_pre avg V(b3) from=0.2u to=0.9u
+.meas tran b3_lo min V(b3) from=1u to=25u
+.meas tran b3_hi max V(b3) from=1u to=25u
+.meas tran b3_early min V(b3) from=1u to=1.3u
+.meas tran b3_mv param='1000*max(b3_pre-b3_lo,b3_hi-b3_pre)'
+
+.meas tran ae_pre avg V(ae) from=0.2u to=0.9u
+.meas tran ae_lo min V(ae) from=1u to=25u
+.meas tran ae_hi max V(ae) from=1u to=25u
+.meas tran ae_early min V(ae) from=1u to=1.3u
+.meas tran ae_mv param='1000*max(ae_pre-ae_lo,ae_hi-ae_pre)'
+.meas tran be_pre avg V(be) from=0.2u to=0.9u
+.meas tran be_lo min V(be) from=1u to=25u
+.meas tran be_hi max V(be) from=1u to=25u
+.meas tran be_early min V(be) from=1u to=1.3u
+.meas tran be_mv param='1000*max(be_pre-be_lo,be_hi-be_pre)'
+
+.meas tran a4_pre avg V(a4) from=0.2u to=0.9u
+.meas tran a4_lo min V(a4) from=1u to=25u
+.meas tran a4_hi max V(a4) from=1u to=25u
+.meas tran a4_early min V(a4) from=1u to=1.3u
+.meas tran a4_mv param='1000*max(a4_pre-a4_lo,a4_hi-a4_pre)'
+.meas tran b4_pre avg V(b4) from=0.2u to=0.9u
+.meas tran b4_lo min V(b4) from=1u to=25u
+.meas tran b4_hi max V(b4) from=1u to=25u
+.meas tran b4_early min V(b4) from=1u to=1.3u
+.meas tran b4_mv param='1000*max(b4_pre-b4_lo,b4_hi-b4_pre)'
+.end

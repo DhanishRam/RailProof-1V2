@@ -1,0 +1,32 @@
+RailProof R5 / 12 V / 1 MHz / 39 mm / 100 ns / 5.2 us
+.include line-buck.inc
+.include rail.inc
+.include board-load.inc
+.param t0=1m
+Xboard vout va vb RPBoard startT={t0}
+.options threads=1
+.tran 0 {t0+81u} 0 1n startup
+.save V(vout) V(va) V(vb) V(sw) I(L1) I(Cin1) I(Cin2) I(C10) I(C11) I(Xboard:Xpoly:Cex) I(Xboard:Xpcb:XpolyA:Cex) I(C16) I(D1) V(in) V(boot) V(vcc) I(V1) V(supply)
+.meas TRAN apre AVG V(va) FROM {t0-20u} TO {t0-0.1u}
+.meas TRAN bpre AVG V(vb) FROM {t0-20u} TO {t0-0.1u}
+.meas TRAN ripple PP V(vout) FROM {t0-20u} TO {t0-0.1u}
+.meas TRAN alo MIN V(va) FROM {t0} TO {t0+80u}
+.meas TRAN ahi MAX V(va) FROM {t0} TO {t0+80u}
+.meas TRAN blo MIN V(vb) FROM {t0} TO {t0+80u}
+.meas TRAN bhi MAX V(vb) FROM {t0} TO {t0+80u}
+.meas TRAN bmv PARAM 1000*max(bpre-blo,bhi-bpre)
+
+.meas TRAN vinlo min V(in) FROM {t0} TO {t0+80u}
+.meas TRAN vinhi max V(in) FROM {t0} TO {t0+80u}
+.meas TRAN bootlo min V(boot,sw) FROM {t0} TO {t0+80u}
+.meas TRAN irmsin RMS I(Cin1) FROM {t0} TO {t0+80u}
+.meas TRAN irmsout RMS I(C10) FROM {t0} TO {t0+80u}
+.meas TRAN d1avg AVG I(D1) FROM {t0} TO {t0+80u}
+.meas TRAN d1peak MAX I(D1) FROM {t0} TO {t0+80u}
+.meas TRAN lpeak MAX I(L1) FROM {t0} TO {t0+80u}
+.meas TRAN hf_rms RMS I(C16) FROM {t0} TO {t0+80u}
+.meas TRAN start_vin MAX V(in) FROM 0 TO {t0}
+.meas TRAN vin_pp PP V(in) FROM {t0} TO {t0+80u}
+.end
+
+

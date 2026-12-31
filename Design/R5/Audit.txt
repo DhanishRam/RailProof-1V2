@@ -1,0 +1,5 @@
+R5 / binary readback, mm
+93 pads on 36 components match CAD positions, sizes, net names and pin numbers.
+59 through vias match position, net, diameter and drill.
+Compiled agrees with all 93 binary pad mappings.
+Physical agrees with all 93 binary pad mappings.

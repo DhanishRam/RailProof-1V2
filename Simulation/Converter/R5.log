@@ -1,0 +1,37 @@
+LTspice 26.2.1 for Windows
+Circuit: R5.cir
+Start Time: Thu Dec 31 18:23:42 2026
+Options:plotwinsize=0 threads=1
+solver = Normal
+Maximum thread count: 1
+tnom = 27
+temp = 27
+method = trap
+Cin1: Increased Cpar to 1.1e-11
+Cin2: Increased Cpar to 1.1e-11
+C16: Increased Cpar to 8.5e-14
+C17: Increased Cpar to 8.5e-14
+C18: Increased Cpar to 8.5e-14
+C19: Increased Cpar to 8.5e-14
+C10: Increased Cpar to 3.3e-11
+C11: Increased Cpar to 3.3e-11
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+R5.cir
+buck.inc
+LTC3605.sub
+standard.dio
+rail.inc
+board-load.inc
+
+apre: AVG(V(va))=1.19499634936 FROM 0.00098 TO 0.0009999
+bpre: AVG(V(vb))=1.19247659652 FROM 0.00098 TO 0.0009999
+ripple: PP(V(vout))=0.00964248180389 FROM 0.00098 TO 0.0009999
+alo: MIN(V(va))=1.16726875305 FROM 0.001 TO 0.00108
+ahi: MAX(V(va))=1.20075154305 FROM 0.001 TO 0.00108
+blo: MIN(V(vb))=1.17940878868 FROM 0.001 TO 0.00108
+bhi: MAX(V(vb))=1.19654035568 FROM 0.001 TO 0.00108
+bmv: 1000*max(bpre-blo,bhi-bpre)=13.0678078409
+
+Total elapsed time: 941.990 seconds.

@@ -1,0 +1,1 @@
+R5 / 28 fitted STEP envelopes on Mechanical 13, 28 embedded models. IDs, origins, applied orientation, bounds and heights match. No external STEP link required.

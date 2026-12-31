@@ -1,0 +1,3 @@
+Revision,A_pre_V,A_min_V,A_max_V,A_exc_mV,B_pre_V,B_min_V,B_max_V,B_exc_mV,A_dip300ns_mV,B_dip300ns_mV,A_pass,B_pass
+R3 stressed,1.197199,1.159362,1.217146,37.8372,1.194598,1.171877,1.211347,22.7211,37.837,8.614,True,True
+R3 stressed 2x source,1.195699,1.150917,1.219954,44.7822,1.193098,1.1593,1.216964,33.7982,38.065,9.136,True,False

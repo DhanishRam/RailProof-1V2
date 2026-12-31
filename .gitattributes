@@ -1,0 +1,11 @@
+* -text
+*.PcbDoc binary
+*.SchDoc binary
+*.PcbLib binary
+*.SchLib binary
+*.png binary
+*.pdf binary
+*.step linguist-generated
+*.csv linguist-generated
+*.log linguist-generated
+Design/R5/Outputs/** linguist-generated

@@ -1,0 +1,2 @@
+R5 / 11 footprint patterns with 44 total library pads. All local dimensions and numbers matched.
+36 symbol MPNs and model names match. All 36 PCB source IDs, patterns, origins and angles matched.

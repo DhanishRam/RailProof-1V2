@@ -1,0 +1,26 @@
+﻿Pin,Name,SchDoc_pin_readback,PCB,Treatment
+1,RT,RT,RT,R2 162k to ground. Approximately 1 MHz.
+2,PHMODE,GND,GND,Strapped low for single phase.
+3,MODE,INTVCC,INTVCC,High from INTVCC. Forced continuous operation.
+4,FB,FB,FB,R4 and R5 midpoint. C9 across upper resistor.
+5,TRACK/SS,SS,SS,"C6 1n to GND, soft start."
+6,ITH,ITH,ITH,R3 in series with C7 to ground. C8 direct shunt.
+7,RUN,VIN12,VIN12,Tied to VIN12 for automatic operation.
+8,PGOOD,PGOOD,PGOOD,R6 100k to INTVCC. Monitor at TP4.
+9,VON,1V2_ROOT,1V2_ROOT,Sense the regulated output.
+10,PGND,GND,GND,Direct ground connection into exposed-pad area.
+11,SW,SW,SW,Common switch node to L1 pin 1 and C4 pin 2.
+12,SW,SW,SW,Common switch node to L1 pin 1 and C4 pin 2.
+13,SW,SW,SW,Common switch node to L1 pin 1 and C4 pin 2.
+14,SW,SW,SW,Common switch node to L1 pin 1 and C4 pin 2.
+15,SW,SW,SW,Common switch node to L1 pin 1 and C4 pin 2.
+16,SW,SW,SW,Common switch node to L1 pin 1 and C4 pin 2.
+17,PVIN,VIN12,VIN12,Parallel PVIN. C16 through C19 locally bypass the input. C1 and C2 connect through L3.
+18,PVIN,VIN12,VIN12,Parallel PVIN. C16 through C19 locally bypass the input. C1 and C2 connect through L3.
+19,SVIN,SVIN,SVIN,R1 10 ohm and C3 100n supply filter.
+20,BOOST,BOOST,BOOST,D1 cathode and C4 to SW.
+21,INTVCC,INTVCC,INTVCC,C5 2.2u bypass and D1 anode.
+22,SGND,GND,GND,Joined to exposed-pad ground locally.
+23,CLKOUT,CLKOUT,CLKOUT,TP5 only. No external clock consumer.
+24,CLKIN,GND,GND,"Tied low, no sync source."
+25,EP,GND,GND,"Direct ground with four thermal via holes. Verify filled, capped process."

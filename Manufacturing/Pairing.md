@@ -1,0 +1,9 @@
+# R5 assembly note P01
+
+R4 is the upper arm from 1V2_ROOT to FB. R5 is the lower arm from FB to GND. Both positions use the same nominal 4.99 kΩ 0603 Susumu RG1608N-4991-W-T1. The design value remains 1.200 V.
+
+For the additional voltage-budget test, select the pair with **1.0000 ≤ R4/R5 ≤ 1.0005** over the assumed temperature excursion from 25 °C to 85 °C, including measurement uncertainty. Install the higher value at R4. Keep both within the original absolute initial 0.05% specification. Check the ratio over temperature with negligible self-heating and repeat after reflow on a representative coupon. A room-temperature sort alone cannot establish tracking. Reject a pair that reverses order or exceeds the upper ratio. Do not substitute two generic 1% resistors.
+
+At 0.600 V reference the selected range implies 1.20000–1.20030 V before bias current. With reference limits, the lower endpoint before added losses is 1.18800 V. The upper endpoint is 1.212303 V, inside the original upper bound for the independent 0.05% pair. This changes the assembly selection only. Copper, footprints, count, nominal resistance, compensation and test limits are unchanged.
+
+The [component listing](https://www.digikey.com/en/products/detail/susumu/RG1608N-4991-W-T1/602049) gives individual ratings. The ratio selection is an additional project assumption. No physical pair has been characterized. Yield, drift, thermal gradients, solder stress and aging remain unverified. See [unsorted additional stress](../Simulation/R5/Budget/Frequency.csv), [symmetric selection](../Simulation/R5/Selected/Selected.csv) and [ordered selection](../Simulation/R5/P01/Selected.csv). Keep the ordinary unselected results in any review. Do not infer production accuracy or payload safety from a fraction of a millivolt in a lumped model.

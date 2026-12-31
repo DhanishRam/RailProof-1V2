@@ -1,0 +1,45 @@
+RailProof | 192.31 kHz, 50 percent duty between edge midpoints
+.include rail.inc
+.param perT=5.2u rampT=100n
+.options reltol=1e-6
+Vbus bus 0 1.2
+.subckt Burst p r a b
+Xp p r Port rsval={rs0} lsval={ls0}
+Xr r a b Branches wa={wideA} wb={widthB}
+Ia a 0 PULSE(0.25 2.25 1u {rampT} {rampT} {perT/2-rampT} {perT})
+Ib b 0 0.25
+.ends Burst
+* Plain R3, R3 plus extra at source, R4 with extra at B.
+Xbase bus root3 a3 b3 Burst
+Xroot bus rootc acap bcap Burst
+Xaddroot rootc Extra
+Xfinal bus root4 a4 b4 Burst
+Xaddload b4 Extra
+.tran 2n 80u 0 2n
+.meas tran a3_pre avg V(a3) from=0.2u to=0.9u
+.meas tran a3_lo min V(a3) from=1u to=80u
+.meas tran a3_hi max V(a3) from=1u to=80u
+.meas tran a3_mv param='1000*max(a3_pre-a3_lo,a3_hi-a3_pre)'
+.meas tran b3_pre avg V(b3) from=0.2u to=0.9u
+.meas tran b3_lo min V(b3) from=1u to=80u
+.meas tran b3_hi max V(b3) from=1u to=80u
+.meas tran b3_mv param='1000*max(b3_pre-b3_lo,b3_hi-b3_pre)'
+
+.meas tran acap_pre avg V(acap) from=0.2u to=0.9u
+.meas tran acap_lo min V(acap) from=1u to=80u
+.meas tran acap_hi max V(acap) from=1u to=80u
+.meas tran acap_mv param='1000*max(acap_pre-acap_lo,acap_hi-acap_pre)'
+.meas tran bcap_pre avg V(bcap) from=0.2u to=0.9u
+.meas tran bcap_lo min V(bcap) from=1u to=80u
+.meas tran bcap_hi max V(bcap) from=1u to=80u
+.meas tran bcap_mv param='1000*max(bcap_pre-bcap_lo,bcap_hi-bcap_pre)'
+
+.meas tran a4_pre avg V(a4) from=0.2u to=0.9u
+.meas tran a4_lo min V(a4) from=1u to=80u
+.meas tran a4_hi max V(a4) from=1u to=80u
+.meas tran a4_mv param='1000*max(a4_pre-a4_lo,a4_hi-a4_pre)'
+.meas tran b4_pre avg V(b4) from=0.2u to=0.9u
+.meas tran b4_lo min V(b4) from=1u to=80u
+.meas tran b4_hi max V(b4) from=1u to=80u
+.meas tran b4_mv param='1000*max(b4_pre-b4_lo,b4_hi-b4_pre)'
+.end

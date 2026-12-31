@@ -1,0 +1,54 @@
+RailProof | R4 corner screen with repetition frequency chosen for each AC peak
+.include rail.inc
+* Fixed stresses for all runs. 50 ns edge and 30 percent higher strip resistance.
+.param portK=1 capK=1 eslK=1 bulkC=100u bulkR=25m tcycle=5.2u
+.options reltol=1e-6
+Vbus bus 0 1.2
+Xp bus root Port rsval={rs0*portK} lsval={ls0*portK} cmul={capK} emul={eslK}
+Xr root a b Branches wa={wideA} wb={widthB} kC={capK} kE={eslK} kR=1.3
+Rbulk b nx {bulkR}
+Lbulk nx ny {Lextra*eslK}
+Cbulk ny 0 {bulkC}
+Ia a 0 DC 0.25 AC 1 PULSE(0.25 2.25 1u 50n 50n {tcycle/2-50n} {tcycle})
+Ib b 0 0.25
+.save v(a) v(b)
+.control
+set noaskquit
+set numdgt=8
+echo COLUMNS port_factor mlcc_factor esl_factor bulk_uF esr_mOhm peak_Hz Zba_mOhm A_min_V A_max_V B_exc_mV
+foreach src 1 2
+  foreach mlcc 1 0.7
+    foreach els 1 1.5
+      foreach bulk 80 120
+        foreach esr 10 25
+          alterparam portK = $src
+          alterparam capK = $mlcc
+          alterparam eslK = $els
+          alterparam bulkC = $bulk*1e-6
+          alterparam bulkR = $esr*1e-3
+          reset
+          ac dec 200 50k 500k
+          let z = 1000*mag(v(b))
+          meas ac fpk max_at z
+          meas ac zpk max z
+          let cycle=1/fpk
+          set fkeep=$&fpk
+          set zkeep=$&zpk
+          alterparam tcycle = $&cycle
+          reset
+          tran 2n 80u 0 2n
+          meas tran alo min v(a) from=1u to=80u
+          meas tran ahi max v(a) from=1u to=80u
+          meas tran vpre avg v(b) from=0.2u to=0.9u
+          let deviation = 1000*abs(v(b)-vpre)
+          meas tran excursion max deviation from=1u to=80u
+          echo CASE $src $mlcc $els $bulk $esr $fkeep $zkeep $&alo $&ahi $&excursion
+          destroy all
+        end
+      end
+    end
+  end
+end
+quit
+.endc
+.end

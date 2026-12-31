@@ -1,0 +1,12 @@
+RailProof / standalone 12V to 1V2 / resistive 0.5A at 1.2V
+.include buck.inc
+Rtest vout 0 2.4
+.options threads=1
+.tran 0 750u 0 5n startup
+.save V(vout) V(sw) V(ss) I(L1)
+.meas TRAN reg AVG V(vout) FROM 700u TO 750u
+.meas TRAN ripple PP V(vout) FROM 700u TO 750u
+.meas TRAN ts WHEN V(vout)=1.14 RISE=1
+.meas TRAN t10 TRIG V(sw) VAL=6 TD=700u RISE=1 TARG V(sw) VAL=6 TD=700u RISE=11
+.end
+

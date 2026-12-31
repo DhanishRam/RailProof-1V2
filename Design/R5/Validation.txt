@@ -1,0 +1,3 @@
+[Warning] 01-Power.SchDoc Net 1V2_ROOT has no driving source (Pin C9-1, Pin C10-1, Pin C11-1, Pin C12-1, Pin C13-1, Pin C14-1, Pin C15-1, Pin J2-1, Pin J3-1, Pin L1-2, Pin R4-1, Pin TP1-1, Pin TP2-1, Pin TP3-1, Pin U1-9)
+[Warning] 01-Power.SchDoc Net FB has no driving source (Pin C9-2, Pin R4-2, Pin R5-1, Pin U1-4)
+[Info] RailProof-R5.PrjPcb Compile successful, no errors found.

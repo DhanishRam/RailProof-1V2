@@ -1,0 +1,50 @@
+R5 Half / feedback series injection at fixed load, 0.6 mV peak per tone
+.include loop-buck.inc
+.include rail.inc
+Xpcb vout va vb Routed5
+Xpoly vb Extra
+IA va 0 PWL(0 0 450u 0 600u 2.25)
+IB vb 0 PWL(0 0 450u 0 600u 0.25)
+Vinj1 sin1 vout SINE(0 0.0006 4k 700u 0 0)
+Vinj2 sin2 sin1 SINE(0 0.0006 8k 700u 0 0)
+Vinj3 sin3 sin2 SINE(0 0.0006 12k 700u 0 9.47368)
+Vinj4 sin4 sin3 SINE(0 0.0006 16k 700u 0 28.4211)
+Vinj5 sin5 sin4 SINE(0 0.0006 20k 700u 0 56.8421)
+Vinj6 sin6 sin5 SINE(0 0.0006 24k 700u 0 94.7368)
+Vinj7 sin7 sin6 SINE(0 0.0006 28k 700u 0 142.105)
+Vinj8 sin8 sin7 SINE(0 0.0006 32k 700u 0 198.947)
+Vinj9 sin9 sin8 SINE(0 0.0006 36k 700u 0 265.263)
+Vinj10 sin10 sin9 SINE(0 0.0006 40k 700u 0 341.053)
+Vinj11 sin11 sin10 SINE(0 0.0006 44k 700u 0 66.3158)
+Vinj12 sin12 sin11 SINE(0 0.0006 48k 700u 0 161.053)
+Vinj13 sin13 sin12 SINE(0 0.0006 52k 700u 0 265.263)
+Vinj14 sin14 sin13 SINE(0 0.0006 56k 700u 0 18.9474)
+Vinj15 sin15 sin14 SINE(0 0.0006 60k 700u 0 142.105)
+Vinj16 sin16 sin15 SINE(0 0.0006 64k 700u 0 274.737)
+Vinj17 sin17 sin16 SINE(0 0.0006 68k 700u 0 56.8421)
+Vinj18 sin18 sin17 SINE(0 0.0006 72k 700u 0 208.421)
+Vinj19 sin19 sin18 SINE(0 0.0006 76k 700u 0 9.47368)
+Vinj20 sin20 sin19 SINE(0 0.0006 80k 700u 0 180)
+Vinj21 sin21 sin20 SINE(0 0.0006 84k 700u 0 0)
+Vinj22 sin22 sin21 SINE(0 0.0006 88k 700u 0 189.474)
+Vinj23 sin23 sin22 SINE(0 0.0006 92k 700u 0 28.4211)
+Vinj24 sin24 sin23 SINE(0 0.0006 96k 700u 0 236.842)
+Vinj25 sin25 sin24 SINE(0 0.0006 100k 700u 0 94.7368)
+Vinj26 sin26 sin25 SINE(0 0.0006 108k 700u 0 322.105)
+Vinj27 sin27 sin26 SINE(0 0.0006 116k 700u 0 198.947)
+Vinj28 sin28 sin27 SINE(0 0.0006 124k 700u 0 85.2632)
+Vinj29 sin29 sin28 SINE(0 0.0006 136k 700u 0 341.053)
+Vinj30 sin30 sin29 SINE(0 0.0006 148k 700u 0 246.316)
+Vinj31 sin31 sin30 SINE(0 0.0006 160k 700u 0 161.053)
+Vinj32 sin32 sin31 SINE(0 0.0006 176k 700u 0 85.2632)
+Vinj33 sin33 sin32 SINE(0 0.0006 196k 700u 0 18.9474)
+Vinj34 sin34 sin33 SINE(0 0.0006 220k 700u 0 322.105)
+Vinj35 sin35 sin34 SINE(0 0.0006 256k 700u 0 274.737)
+Vinj36 sin36 sin35 SINE(0 0.0006 300k 700u 0 236.842)
+Vinj37 sin37 sin36 SINE(0 0.0006 360k 700u 0 208.421)
+Vinj38 drive sin37 SINE(0 0.0006 408k 700u 0 189.474)
+.options threads=1
+.tran 0 1.75m 0.74m 4n startup
+.save V(vout) V(drive) V(va) V(vb) I(L1) I(Cin1) I(Cin2) I(C10) I(C11) I(Xpoly:Cex) I(V1)
+.end
+
